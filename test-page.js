@@ -1,7 +1,7 @@
 const {readFileSync}=require('node:fs');
 const {runInNewContext}=require('node:vm');
 const assert=require('node:assert/strict');
-const path=process.argv[2]||'TRM-Free-AI-Trading-Agent-Demo.html';
+const path=process.argv[2]||'index.html';
 const html=readFileSync(path,'utf8');
 class NodeMock {
   constructor(value=''){this.value=value;this.textContent='';this.disabled=false;this.events={};this.files=[];}
@@ -14,6 +14,7 @@ const windowMock={document:{getElementById(id){assert.ok(id in els,'defined '+id
 for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))runInNewContext(m[1],windowMock);
 (async()=>{
  assert.ok(html.includes("connect-src 'none'"));
+ assert.equal(els.verdict.textContent,'PAPER LONG');assert.match(els.source.textContent,/Fictional practice data/);assert.match(els.reason.textContent,/Main drivers:/);
  els.run.fire('click');assert.equal(els.verdict.textContent,'PAPER LONG');
  els.example.value='falling';els.load.fire('click');els.run.fire('click');assert.equal(els.verdict.textContent,'PAPER SHORT');
  els.example.value='flat';els.load.fire('click');els.run.fire('click');assert.equal(els.verdict.textContent,'ABSTAIN');

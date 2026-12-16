@@ -4,6 +4,8 @@ This free, open-source AI trading bot simulator makes an explainable paper decis
 
 [**Try the simulator →**](https://jlkreiss.github.io/ai-trading-bot-simulator/)
 
+[![Illustrated preview of three fictional outcomes: paper long, paper short, and abstain. No live orders.](assets/paper-decisions.gif)](https://jlkreiss.github.io/ai-trading-bot-simulator/)
+
 ## What it does
 
 - **Try it in a minute:** load one of the fictional examples, or open a local CSV with a `date,close` header and 120–2,500 consecutive daily UTC observations. The file stays in your browser.
