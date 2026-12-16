@@ -13,9 +13,16 @@
 <body><main>
 <div class="k">The Rebel Marketer · Open-source research demo</div>
 <h1>Free AI Trading Bot Simulator</h1>
-<p>Try a locally trained model on BTC futures data or a fictional example. It explains a new decision in seconds. No account, no keys, no market orders.</p>
+<p>Try a locally trained model on BTC futures data or a fictional example. It explains a new decision in seconds. No account, no keys, no market orders. The first result uses fictional data.</p>
 <div class="grid">
-<section class="card"><h2>1. Choose your data</h2>
+<section class="card" aria-live="polite"><h2>Paper decision and rationale</h2>
+<p id="source" class="k">No decision yet</p><strong id="verdict" class="big">—</strong>
+<p id="reason">Choose an example and run it, or use your own daily closes.</p>
+<dl><dt>Estimated 5-day move</dt><dd id="estimate">—</dd><dt>Minimum signal to act</dt><dd id="threshold">—</dd><dt>Recent model error buffer</dt><dd id="uncertainty">—</dd><dt>Last observed close date</dt><dd id="observed">—</dd></dl>
+<p id="meta" class="hint"></p>
+<details><summary>How the model works</summary><p>A small ridge regression is fitted locally on past momentum and volatility. A later calibration segment estimates recent error without being used to fit the model. The action threshold adds estimated costs and an error buffer. No large language model, profit projection for your account, leverage setting or execution engine is included.</p></details>
+</section>
+<section class="card"><h2>Try another scenario</h2>
 <label for="example">Fictional practice scenario</label>
 <div class="row"><select id="example"><option value="rising">Rising market</option><option value="falling">Falling market</option><option value="flat">Quiet market</option></select><button id="load" type="button">Load example</button></div>
 <details id="csvDetails"><summary>Use your own daily closes</summary><label for="csv">CSV with date,close (UTC, 120–2,500 rows)</label><textarea id="csv" spellcheck="false" placeholder="date,close&#10;YYYY-MM-DD,12345.67"></textarea><label for="file">Or choose a local CSV</label><input id="file" type="file" accept=".csv,text/csv"></details>
@@ -23,13 +30,6 @@
 <div class="row"><input type="number" id="costs" min="0" max="500" step="1" value="20"><button type="button" class="cta" id="run">Make a paper decision</button></div>
 <p class="hint">20 basis points = 0.20%. Include fees, spread, slippage and a funding allowance as appropriate. The choice is a simulation input, not a quoted Kraken cost.</p>
 <p id="error" role="alert"></p>
-</section>
-<section class="card" aria-live="polite"><h2>2. Decision and rationale</h2>
-<p id="source" class="k">No decision yet</p><strong id="verdict" class="big">—</strong>
-<p id="reason">Choose an example and run it, or use your own daily closes.</p>
-<dl><dt>Estimated 5-day move</dt><dd id="estimate">—</dd><dt>Minimum signal to act</dt><dd id="threshold">—</dd><dt>Recent model error buffer</dt><dd id="uncertainty">—</dd><dt>Last observed close date</dt><dd id="observed">—</dd></dl>
-<p id="meta" class="hint"></p>
-<details><summary>How the model works</summary><p>A small ridge regression is fitted locally on past momentum and volatility. A later calibration segment estimates recent error without being used to fit the model. The action threshold adds estimated costs and an error buffer. No large language model, profit projection for your account, leverage setting or execution engine is included.</p></details>
 </section></div>
 <footer><h2>Source code and replay</h2><p>Read the methodology and reproduce the separate historical accounting test. Neither demo nor replay places trades or establishes profitability.</p><a href="https://github.com/jlkreiss/ai-trading-bot-simulator">Project README on GitHub</a></footer>
 </main><script>/* TRM experimental paper decision demo. No network, wallet, or order access. */
@@ -118,11 +118,13 @@ $('load').addEventListener('click',scenario);
 $('csv').addEventListener('input',()=>{data='';sourceLabel='Your CSV · local only';lastBadInput=false;clear('CSV changed. Run again to see a new decision.');});
 $('file').addEventListener('change',async()=>{const f=$('file').files[0];if(!f)return;clear('Loading a local file…');data='';$('csv').value='';$('run').disabled=true;try{if(f.size>500000)throw Error('Use a CSV under 500 KB.');const text=await f.text();TRMDemo.csv(text);$('csv').value=text;sourceLabel='Your CSV · local only';lastBadInput=false;clear('Local CSV loaded. Run it to see a new decision.');}catch(e){lastBadInput=true;clear('Choose another local file.');$('error').textContent=e.message;}finally{$('run').disabled=false;}});
 const pct=v=>(100*Math.expm1(v)).toFixed(2)+'%';
-$('run').addEventListener('click',()=>{try{if(lastBadInput)throw Error('Choose a valid local CSV or load a fictional example.');const s=$('csv').value.trim()||data;const cost=$('costs').value.trim();const r=TRMDemo.decide(TRMDemo.csv(s),cost===''?NaN:Number(cost));$('source').textContent=sourceLabel;
+function runDecision(){try{if(lastBadInput)throw Error('Choose a valid local CSV or load a fictional example.');const s=$('csv').value.trim()||data;const cost=$('costs').value.trim();const r=TRMDemo.decide(TRMDemo.csv(s),cost===''?NaN:Number(cost));$('source').textContent=sourceLabel;
 $('verdict').textContent=r.dir==='LONG'?'PAPER LONG':r.dir==='SHORT'?'PAPER SHORT':'ABSTAIN';
 $('estimate').textContent=pct(r.estimate);$('threshold').textContent=pct(r.threshold);$('uncertainty').textContent=pct(r.uncertainty);$('observed').textContent=r.observed;$('error').textContent='';
 const who=r.drivers.map(d=>d.name+' ('+(d.value>=0?'upward':'downward')+' contribution)').join(' and ');
 $('reason').textContent=(r.dir==='ABSTAIN'?'The estimated move does not clear estimated costs plus the error buffer.':'The estimated move clears estimated costs plus the error buffer.')+' Main drivers: '+who+'.';
-$('meta').textContent=r.training+' training examples; '+r.calibration+' later, non-overlapping calibration samples. This is a model estimate, not a realized return or a calibrated confidence interval.';}catch(e){clear('No decision generated.');$('error').textContent=e.message;}});
+$('meta').textContent=r.training+' training examples; '+r.calibration+' later, non-overlapping calibration samples. This is a model estimate, not a realized return or a calibrated confidence interval.';}catch(e){clear('No decision generated.');$('error').textContent=e.message;}}
+$('run').addEventListener('click',runDecision);
 scenario();
+runDecision();
 </script></body></html>
