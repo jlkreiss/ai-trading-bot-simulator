@@ -1,0 +1,167 @@
+{
+  "status": "pass",
+  "comparison_tolerance": 1e-08,
+  "max_absolute_difference": 4.618527782440651e-14,
+  "comparisons": [
+    {
+      "window": "dec-2025-11-31",
+      "scenario": "reassess_5d",
+      "net": -5.546357337394446,
+      "drawdown_pct": 5.691149492761617,
+      "positions": 2,
+      "max_absolute_difference": 2.886579864025407e-14,
+      "block_results": [
+        -3.1894396290947795,
+        -2.3569177082996666,
+        0.0,
+        0.0
+      ],
+      "net_components": {
+        "position_in": 49.999999999999986,
+        "position_out": -55.41646747477138,
+        "fee_in": -0.075,
+        "fee_out": -0.07459935207329188,
+        "carry": 0.019709489450240508
+      }
+    },
+    {
+      "window": "dec-2025-11-31",
+      "scenario": "hold_10d",
+      "net": -2.180152950477723,
+      "drawdown_pct": 3.869707696704811,
+      "positions": 1,
+      "max_absolute_difference": 8.43769498715119e-15,
+      "block_results": [
+        -2.180152950477723,
+        0.0
+      ],
+      "net_components": {
+        "position_in": -50.0,
+        "position_out": 47.92522193256275,
+        "fee_in": -0.025,
+        "fee_out": -0.023962610966281377,
+        "carry": -0.05641227207419069
+      }
+    },
+    {
+      "window": "dec-2025-11-31",
+      "scenario": "reassess_5d_stress",
+      "net": -5.804384409174849,
+      "drawdown_pct": 5.901573064549367,
+      "positions": 2,
+      "max_absolute_difference": 1.0658141036401503e-14,
+      "block_results": [
+        -3.2390063542332954,
+        -2.565378054941554,
+        0.0,
+        0.0
+      ],
+      "net_components": {
+        "position_in": 50.0,
+        "position_out": -55.56569399908545,
+        "fee_in": -0.07500000000000001,
+        "fee_out": -0.07462709762753311,
+        "carry": -0.08906331246186962
+      }
+    },
+    {
+      "window": "dec-2025-11-31",
+      "scenario": "hold_10d_stress",
+      "net": -2.231855793531743,
+      "drawdown_pct": 3.871040894986651,
+      "positions": 1,
+      "max_absolute_difference": 2.220446049250313e-15,
+      "block_results": [
+        -2.231855793531743,
+        0.0
+      ],
+      "net_components": {
+        "position_in": -50.0,
+        "position_out": 47.87732063732716,
+        "fee_in": -0.025,
+        "fee_out": -0.02393866031866358,
+        "carry": -0.06023777054023834
+      }
+    },
+    {
+      "window": "nov-2026-01-21",
+      "scenario": "reassess_5d",
+      "net": 9.885511699524766,
+      "drawdown_pct": 2.375202099760122,
+      "positions": 4,
+      "max_absolute_difference": 1.7763568394002505e-14,
+      "block_results": [
+        0.959331451408198,
+        -1.6488371403604742,
+        5.646878164305257,
+        4.928139224171787
+      ],
+      "net_components": {
+        "position_in": 100.0,
+        "position_out": -90.05575990862636,
+        "fee_in": -0.1,
+        "fee_out": -0.09348683979484515,
+        "carry": 0.13475844794596867
+      }
+    },
+    {
+      "window": "nov-2026-01-21",
+      "scenario": "hold_10d",
+      "net": 12.585460695164969,
+      "drawdown_pct": 2.375202099760122,
+      "positions": 2,
+      "max_absolute_difference": 5.329070518200751e-15,
+      "block_results": [
+        2.4830729917095056,
+        10.102387703455463
+      ],
+      "net_components": {
+        "position_in": 100.0,
+        "position_out": -87.5662284196334,
+        "fee_in": -0.05,
+        "fee_out": -0.043783114209816704,
+        "carry": 0.24547222900819649
+      }
+    },
+    {
+      "window": "nov-2026-01-21",
+      "scenario": "reassess_5d_stress",
+      "net": 9.289548328284575,
+      "drawdown_pct": 2.4406938916648326,
+      "positions": 4,
+      "max_absolute_difference": 4.618527782440651e-14,
+      "block_results": [
+        0.7040894748653459,
+        -1.6999865983038511,
+        5.501798267433737,
+        4.783647184289343
+      ],
+      "net_components": {
+        "position_in": 100.0,
+        "position_out": -90.24277875638268,
+        "fee_in": -0.1,
+        "fee_out": -0.09353191445204874,
+        "carry": -0.27414100088069243
+      }
+    },
+    {
+      "window": "nov-2026-01-21",
+      "scenario": "hold_10d_stress",
+      "net": 11.98520323082671,
+      "drawdown_pct": 2.4406938916648326,
+      "positions": 2,
+      "max_absolute_difference": 1.5987211554602254e-14,
+      "block_results": [
+        2.1115366827002298,
+        9.87366654812648
+      ],
+      "net_components": {
+        "position_in": 100.0,
+        "position_out": -87.65383849689673,
+        "fee_in": -0.05,
+        "fee_out": -0.043826919248448365,
+        "carry": -0.2671313530281235
+      }
+    }
+  ]
+}

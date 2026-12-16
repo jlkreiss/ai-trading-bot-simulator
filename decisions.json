@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "instrument": "PF_XBTUSD",
+  "initial_capital": 100,
+  "sessions": [
+    {
+      "id": "dec-2025-11-31",
+      "begin": "2025-12-11",
+      "end_exclusive": "2025-12-31",
+      "decisions": [
+        {
+          "date": "2025-12-11",
+          "last_visible_close_at": "2025-12-10T00:00:00.000Z",
+          "direction": "long",
+          "fraction": 0.5,
+          "reason": "Trois reprises récentes mais bilan six jours encore négatif, forte amplitude et financement passé absent ; demi-taille."
+        },
+        {
+          "date": "2025-12-16",
+          "last_visible_close_at": "2025-12-15T00:00:00.000Z",
+          "direction": "short",
+          "fraction": 1,
+          "reason": "Les deux horizons baissent, trois dernières clôtures sans reprise et financement légèrement favorable : vente entière."
+        },
+        {
+          "date": "2025-12-21",
+          "last_visible_close_at": "2025-12-20T00:00:00.000Z",
+          "direction": "long",
+          "fraction": 0,
+          "reason": "Achat issu du dernier rebond après de fortes amplitudes ; à six jours la baisse persiste."
+        },
+        {
+          "date": "2025-12-26",
+          "last_visible_close_at": "2025-12-25T00:00:00.000Z",
+          "direction": "short",
+          "fraction": 0,
+          "reason": "Signal vendeur faible, hausse sur six jours et dernière clôture positive ; financement favorable insuffisant."
+        }
+      ]
+    },
+    {
+      "id": "nov-2026-01-21",
+      "begin": "2026-11-01",
+      "end_exclusive": "2026-11-21",
+      "decisions": [
+        {
+          "date": "2026-11-01",
+          "last_visible_close_at": "2026-10-31T00:00:00.000Z",
+          "direction": "short",
+          "fraction": 0.5,
+          "reason": "Deux horizons en baisse et financement favorable, mais mouvement de −4,2 % très récent ; demi-position."
+        },
+        {
+          "date": "2026-11-06",
+          "last_visible_close_at": "2026-11-05T00:00:00.000Z",
+          "direction": "long",
+          "fraction": 0.5,
+          "reason": "Deux horizons haussiers, mais saut récent proche de 4 % et amplitude de 7 % ; limiter l'achat à la moitié."
+        },
+        {
+          "date": "2026-11-11",
+          "last_visible_close_at": "2026-11-10T00:00:00.000Z",
+          "direction": "short",
+          "fraction": 0.5,
+          "reason": "Deux horizons en baisse et léger financement favorable, mais dernier rebond après une chute isolée ; demi-position."
+        },
+        {
+          "date": "2026-11-16",
+          "last_visible_close_at": "2026-11-15T00:00:00.000Z",
+          "direction": "short",
+          "fraction": 0.5,
+          "reason": "Baisse très forte, mais trois séances de chute et amplitude de 7,8 % signalent un risque de rebond ; ne pas augmenter la position."
+        }
+      ]
+    }
+  ]
+}
